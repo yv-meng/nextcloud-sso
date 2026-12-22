@@ -1,0 +1,22 @@
+[Unit]
+Description=Nextcloud SSO Gateway
+After=network.target
+
+[Service]
+Type=simple
+User=nextcloud-sso
+Group=nextcloud-sso
+ExecStart=/usr/local/nextcloud-sso/bin/nextcloud-sso
+Environment=DATA_DIR=/usr/local/nextcloud-sso/data
+MemoryMax=256M
+CPUQuota=50%
+LimitNOFILE=65536
+LimitNPROC=128
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/usr/local/nextcloud-sso/data /usr/local/nextcloud-sso/logs /var/api -/tmp/api
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
