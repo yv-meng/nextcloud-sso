@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /usr/local/nextcloud-sso/bin/gateway_server.py --app nextcloud-sso --adapter nextcloud
